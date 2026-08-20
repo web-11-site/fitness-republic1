@@ -1,0 +1,2012 @@
+/* =========================================================
+   FITNESS REPUBLIC
+   PREMIUM GYM WEBSITE
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #080808;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+body.loading {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: loaderExit 0.8s ease 1.6s forwards;
+}
+
+.loader-content {
+    text-align: center;
+    animation: loaderEnter 0.8s ease;
+}
+
+.loader-logo {
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #ffffff;
+
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.loader-content h1 {
+    font-size: 20px;
+    letter-spacing: 4px;
+    font-weight: 900;
+}
+
+.loader-content span {
+    display: block;
+    margin-top: 8px;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #888;
+}
+
+@keyframes loaderEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loaderExit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 82px;
+
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 1000;
+
+    background: rgba(5, 5, 5, 0.7);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-mark {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #fff;
+
+    font-weight: 900;
+    font-size: 13px;
+}
+
+.logo strong {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #888;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 12px;
+    color: #aaa;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.nav-button {
+    padding: 12px 20px;
+
+    background: white;
+    color: black;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    transition: 0.3s ease;
+}
+
+.nav-button:hover {
+    transform: translateY(-2px);
+    background: #ddd;
+}
+
+.menu-btn {
+    display: none;
+
+    background: none;
+    border: none;
+    color: white;
+
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 140px 7% 80px;
+
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.94) 0%,
+            rgba(0,0,0,0.75) 45%,
+            rgba(0,0,0,0.35) 100%
+        ),
+        url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=2200&q=90");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 780px;
+
+    animation: heroEnter 1s ease 1.8s both;
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+
+    color: #999;
+
+    margin-bottom: 18px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 35px;
+
+    font-size: 13px;
+}
+
+.rating span {
+    letter-spacing: 3px;
+}
+
+.rating small {
+    color: #aaa;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 110px);
+
+    line-height: 0.9;
+
+    letter-spacing: -6px;
+
+    font-weight: 900;
+
+    max-width: 900px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #8f8f8f;
+}
+
+.hero-text {
+    max-width: 570px;
+
+    margin: 32px 0;
+
+    color: #b4b4b4;
+
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    min-height: 52px;
+
+    padding: 0 25px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background: #fff;
+    color: #000;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    background: #ddd;
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,0.35);
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: black;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 35px;
+    right: 7%;
+
+    color: #777;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.scroll-indicator span {
+    width: 35px;
+    height: 1px;
+    background: #555;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+
+    background: #0c0c0c;
+}
+
+.stat {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    border-right: 1px solid #222;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat strong {
+    display: block;
+
+    font-size: 38px;
+    font-weight: 900;
+
+    letter-spacing: -2px;
+}
+
+.stat strong span {
+    color: #888;
+}
+
+.stat p {
+    margin-top: 8px;
+
+    color: #777;
+
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   GENERAL SECTIONS
+========================================================= */
+
+.section {
+    padding: 130px 7%;
+}
+
+.about {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 100px;
+
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    height: 650px;
+
+    filter: grayscale(100%);
+}
+
+.image-badge {
+    position: absolute;
+
+    bottom: 25px;
+    left: 25px;
+
+    padding: 18px 25px;
+
+    background: rgba(0,0,0,0.85);
+
+    backdrop-filter: blur(10px);
+}
+
+.image-badge strong {
+    display: block;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.image-badge span {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #777;
+}
+
+.about-content h2,
+.section-heading h2,
+.contact-heading h2 {
+    font-size: clamp(40px, 5vw, 70px);
+
+    line-height: 0.95;
+
+    letter-spacing: -4px;
+
+    margin-bottom: 30px;
+}
+
+.about-content h2 span,
+.section-heading h2 span,
+.contact-heading h2 span {
+    color: #777;
+    display: block;
+}
+
+.about-content > p {
+    color: #999;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    max-width: 540px;
+}
+
+.text-link {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    border-bottom: 1px solid #555;
+
+    padding-bottom: 7px;
+
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    border-color: white;
+}
+
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services {
+    background: #0d0d0d;
+}
+
+.section-heading {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: end;
+
+    margin-bottom: 60px;
+}
+
+.section-heading > p {
+    max-width: 300px;
+
+    color: #777;
+
+    line-height: 1.7;
+
+    font-size: 13px;
+}
+
+.service-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    border-top: 1px solid #292929;
+    border-left: 1px solid #292929;
+}
+
+.service-card {
+    position: relative;
+
+    min-height: 260px;
+
+    padding: 30px;
+
+    border-right: 1px solid #292929;
+    border-bottom: 1px solid #292929;
+
+    transition: 0.4s ease;
+
+    overflow: hidden;
+}
+
+.service-card:hover {
+    background: #161616;
+    transform: translateY(-5px);
+}
+
+.service-card span {
+    color: #555;
+    font-size: 10px;
+}
+
+.service-card h3 {
+    margin-top: 70px;
+
+    font-size: 20px;
+}
+
+.service-card p {
+    margin-top: 12px;
+
+    color: #777;
+
+    line-height: 1.6;
+
+    font-size: 12px;
+}
+
+.service-card b {
+    position: absolute;
+
+    right: 25px;
+    bottom: 25px;
+
+    font-size: 18px;
+
+    color: #666;
+}
+
+
+/* =========================================================
+   FACILITIES
+========================================================= */
+
+.facilities {
+    padding: 130px 7%;
+
+    background: #050505;
+}
+
+.facility-main {
+    position: relative;
+
+    height: 600px;
+
+    overflow: hidden;
+}
+
+.facility-main img {
+    height: 100%;
+
+    filter: grayscale(100%);
+
+    transition: 0.7s ease;
+}
+
+.facility-main:hover img {
+    transform: scale(1.04);
+}
+
+.facility-overlay {
+    position: absolute;
+
+    bottom: 45px;
+    left: 45px;
+}
+
+.facility-overlay h2 {
+    font-size: clamp(40px, 5vw, 75px);
+
+    letter-spacing: -4px;
+
+    line-height: 0.9;
+}
+
+.facility-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+.facility-item {
+    overflow: hidden;
+}
+
+.facility-item img {
+    height: 300px;
+
+    filter: grayscale(100%);
+
+    transition: 0.5s ease;
+}
+
+.facility-item:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+.facility-item h3 {
+    padding: 15px 0;
+
+    font-size: 13px;
+}
+
+.facility-list {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    margin-top: 70px;
+
+    border-top: 1px solid #292929;
+}
+
+.facility-list div {
+    padding: 25px 10px;
+
+    border-right: 1px solid #292929;
+
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    color: #888;
+}
+
+
+/* =========================================================
+   MEMBERSHIP
+========================================================= */
+
+.centered {
+    display: block;
+
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 70px;
+}
+
+.centered > p:last-child {
+    max-width: 600px;
+    margin: 0 auto;
+
+    color: #777;
+
+    line-height: 1.8;
+}
+
+.membership-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+.membership-card {
+    display: block;
+
+    position: relative;
+
+    padding: 35px;
+
+    min-height: 370px;
+
+    background: #101010;
+
+    color: inherit;
+
+    text-decoration: none;
+
+    border: 1px solid #222;
+
+    transition: 0.4s ease;
+}
+
+.membership-card:hover {
+    transform: translateY(-8px);
+    border-color: #555;
+}
+
+.membership-card > span {
+    color: #555;
+    font-size: 10px;
+}
+
+.membership-card h3 {
+    margin-top: 70px;
+
+    font-size: 27px;
+}
+
+.membership-card p {
+    margin: 12px 0 30px;
+
+    color: #777;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.membership-card strong {
+    display: block;
+
+    font-size: 11px;
+}
+
+.membership-card > span:last-child {
+    position: absolute;
+
+    left: 35px;
+    bottom: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.featured {
+    background: #181818;
+    border-color: #555;
+}
+
+.popular {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+
+    padding: 7px 10px;
+
+    background: white;
+    color: black;
+}
+
+
+/* =========================================================
+   REVIEWS
+========================================================= */
+
+.reviews {
+    padding: 130px 7%;
+
+    background: #101010;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+.review-header {
+    grid-column: 1 / -1;
+
+    margin-bottom: 50px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: end;
+}
+
+.review-header h2 {
+    font-size: clamp(40px, 5vw, 65px);
+
+    letter-spacing: -4px;
+}
+
+.big-rating {
+    text-align: right;
+}
+
+.big-rating strong {
+    font-size: 65px;
+    font-weight: 900;
+}
+
+.big-rating span {
+    display: block;
+
+    letter-spacing: 4px;
+}
+
+.big-rating small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #777;
+}
+
+.review-placeholder {
+    padding: 45px;
+
+    min-height: 270px;
+
+    background: #151515;
+
+    border: 1px solid #222;
+}
+
+.quote-mark {
+    font-size: 50px;
+    color: #555;
+}
+
+.review-placeholder p {
+    max-width: 600px;
+
+    color: #999;
+
+    line-height: 1.8;
+
+    margin: 20px 0;
+}
+
+.review-placeholder span {
+    color: #555;
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   LOCATION
+========================================================= */
+
+.location {
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    min-height: 600px;
+}
+
+.location-content {
+    padding: 100px 10%;
+
+    background: #080808;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: flex-start;
+}
+
+.location-content h2 {
+    font-size: clamp(50px, 6vw, 85px);
+
+    line-height: 0.9;
+
+    letter-spacing: -5px;
+
+    margin-bottom: 30px;
+}
+
+.location-content h2 span {
+    display: block;
+    color: #777;
+}
+
+.location-content > p {
+    max-width: 400px;
+
+    color: #777;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+.address {
+    margin-bottom: 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.address span {
+    color: #555;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.address strong {
+    font-size: 13px;
+}
+
+.map-placeholder {
+    position: relative;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+        url("https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=85");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.map-content {
+    padding: 45px;
+
+    background: rgba(0,0,0,0.85);
+
+    backdrop-filter: blur(12px);
+}
+
+.map-pin {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.map-content h3 {
+    font-size: 18px;
+}
+
+.map-content p {
+    margin: 8px 0 20px;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+.map-content a {
+    font-size: 10px;
+
+    font-weight: 800;
+
+    border-bottom: 1px solid #555;
+
+    padding-bottom: 5px;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-section {
+    padding: 130px 7%;
+
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    gap: 100px;
+
+    background: #0d0d0d;
+}
+
+.contact-heading h2 {
+    font-size: clamp(50px, 6vw, 80px);
+}
+
+.contact-heading > p:last-child {
+    max-width: 400px;
+
+    color: #777;
+
+    line-height: 1.8;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.input-row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 9px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    color: #777;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+
+    padding: 16px 0;
+
+    border: none;
+    border-bottom: 1px solid #333;
+
+    background: transparent;
+
+    color: white;
+
+    outline: none;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+    border-color: white;
+}
+
+.input-group textarea {
+    resize: vertical;
+}
+
+.input-group select {
+    appearance: none;
+}
+
+.input-group select option {
+    background: #111;
+}
+
+.submit-btn {
+    margin-top: 10px;
+
+    min-height: 55px;
+
+    border: none;
+
+    background: white;
+
+    color: black;
+
+    font-weight: 800;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #ccc;
+    transform: translateY(-2px);
+}
+
+.submit-btn span {
+    margin-left: 20px;
+}
+
+.form-note {
+    color: #555;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    padding: 70px 7% 25px;
+
+    background: #050505;
+
+    border-top: 1px solid #222;
+}
+
+.footer-top {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 80px;
+
+    padding-bottom: 70px;
+}
+
+.footer-logo {
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid #777;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 900;
+}
+
+.footer-brand h3 {
+    margin-top: 20px;
+
+    letter-spacing: 3px;
+
+    font-size: 13px;
+}
+
+.footer-brand p {
+    margin-top: 10px;
+
+    color: #555;
+
+    font-size: 11px;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    margin-bottom: 10px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+.footer-links a,
+.footer-contact p {
+    color: #666;
+
+    font-size: 11px;
+
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-contact span {
+    color: #aaa;
+}
+
+.footer-bottom {
+    padding-top: 25px;
+
+    border-top: 1px solid #222;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #444;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+.whatsapp {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 58px;
+    height: 58px;
+
+    background: #25d366;
+
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 900;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+    transition: 0.3s ease;
+}
+
+.whatsapp:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp span {
+    font-size: 27px;
+}
+
+
+/* =========================================================
+   SCROLL ANIMATIONS
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(40px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    nav {
+        gap: 15px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .membership-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        gap: 50px;
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    nav {
+        position: fixed;
+
+        top: 70px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 30px;
+
+        background: #090909;
+
+        display: none;
+
+        flex-direction: column;
+
+        border-bottom: 1px solid #222;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        padding: 130px 6% 80px;
+
+        min-height: 90vh;
+    }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .rating {
+        margin-bottom: 25px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .stat:nth-child(-n+2) {
+        border-bottom: 1px solid #222;
+    }
+
+    .section,
+    .facilities,
+    .reviews,
+    .contact-section {
+        padding: 90px 6%;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+
+    .about-image img {
+        height: 450px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading > p {
+        margin-top: 20px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .facility-main {
+        height: 450px;
+    }
+
+    .facility-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .facility-item img {
+        height: 280px;
+    }
+
+    .facility-list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .facility-list div:nth-child(2) {
+        border-right: none;
+    }
+
+    .facility-list div {
+        border-bottom: 1px solid #292929;
+    }
+
+    .membership-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reviews {
+        grid-template-columns: 1fr;
+    }
+
+    .review-header {
+        display: block;
+    }
+
+    .big-rating {
+        text-align: left;
+        margin-top: 30px;
+    }
+
+    .location {
+        grid-template-columns: 1fr;
+    }
+
+    .location-content {
+        padding: 90px 6%;
+    }
+
+    .map-placeholder {
+        min-height: 450px;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+
+        gap: 60px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .logo strong {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 100svh;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+    .hero-text {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+        padding: 30px 10px;
+    }
+
+    .stat strong {
+        font-size: 30px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .membership-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .membership-card {
+        min-height: 330px;
+    }
+
+    .facility-main {
+        height: 400px;
+    }
+
+    .facility-overlay {
+        left: 25px;
+        bottom: 30px;
+    }
+
+    .facility-overlay h2 {
+        font-size: 45px;
+    }
+
+    .facility-list {
+        grid-template-columns: 1fr;
+    }
+
+    .facility-list div {
+        border-right: none;
+    }
+
+    .input-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .whatsapp {
+        right: 18px;
+        bottom: 18px;
+
+        width: 54px;
+        height: 54px;
+    }
+
+}
+/* =========================================================
+   LANGUAGE SWITCHER
+========================================================= */
+
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.language-switcher span {
+    color: #444;
+    font-size: 12px;
+}
+
+.language-btn {
+    background: none;
+    border: none;
+    color: #777;
+    cursor: pointer;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.language-btn:hover {
+    color: white;
+}
+
+.language-btn.active {
+    color: white;
+}
+
+
+/* Arabic layout */
+
+body.arabic {
+    direction: rtl;
+}
+
+body.arabic .navbar {
+    direction: rtl;
+}
+
+body.arabic nav {
+    direction: rtl;
+}
+
+body.arabic .hero-content,
+body.arabic .about-content,
+body.arabic .section-heading,
+body.arabic .membership,
+body.arabic .reviews,
+body.arabic .location-content,
+body.arabic .contact-section,
+body.arabic footer {
+    direction: rtl;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+/* Keep logo visually normal */
+
+body.arabic .logo {
+    direction: ltr;
+}
+
+
+/* Mobile */
+
+@media (max-width: 800px) {
+
+    .language-switcher {
+        margin-left: 0;
+        margin-right: 15px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .language-switcher {
+        margin-right: 10px;
+    }
+
+    .language-btn {
+        font-size: 10px;
+    }
+
+}
+/* =========================================================
+   FORM SUCCESS ANIMATION
+========================================================= */
+
+#membershipForm {
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease;
+}
+
+
+.request-success {
+    text-align: center;
+    padding: 50px 20px;
+
+    animation:
+        successAppear 0.6s ease forwards;
+}
+
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 25px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+    font-weight: 700;
+}
+
+
+.request-success h3 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+
+.request-success p {
+    color: #999;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+
+.success-again {
+    padding: 14px 25px;
+
+    background: transparent;
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: 0.3s ease;
+}
+
+
+.success-again:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+
+@keyframes successAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+/* =========================================================
+   ARABIC TYPOGRAPHY
+========================================================= */
+
+/* General Arabic text */
+html[lang="ar"] body {
+    font-family: "Cairo", sans-serif;
+}
+
+/* Arabic navigation */
+html[lang="ar"] .navbar nav a,
+html[lang="ar"] .language-btn,
+html[lang="ar"] .nav-button {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.6;
+}
+
+/* Arabic hero */
+html[lang="ar"] .hero h1 {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.35;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+}
+
+html[lang="ar"] .hero-text {
+    font-family: "Cairo", sans-serif;
+    font-size: 1.15rem;
+    line-height: 2;
+}
+
+/* Arabic headings */
+html[lang="ar"] h2 {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.5;
+}
+
+html[lang="ar"] h3 {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.5;
+}
+
+/* Arabic paragraphs */
+html[lang="ar"] p {
+    font-family: "Cairo", sans-serif;
+    line-height: 2;
+}
+
+/* Arabic eyebrow / small labels */
+html[lang="ar"] .eyebrow {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0;
+}
+
+/* Arabic buttons */
+html[lang="ar"] .btn,
+html[lang="ar"] .text-link,
+html[lang="ar"] .submit-btn {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.7;
+}
+
+/* Arabic service cards */
+html[lang="ar"] .service-card h3 {
+    font-size: 1.35rem;
+    line-height: 1.6;
+}
+
+html[lang="ar"] .service-card p {
+    font-size: 1rem;
+    line-height: 2;
+}
+
+/* Arabic membership cards */
+html[lang="ar"] .membership-card h3 {
+    font-size: 1.5rem;
+    line-height: 1.6;
+}
+
+html[lang="ar"] .membership-card p {
+    line-height: 2;
+}
+
+html[lang="ar"] .membership-card strong {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.8;
+}
+
+/* Arabic reviews */
+html[lang="ar"] .review-placeholder p {
+    font-size: 1.05rem;
+    line-height: 2;
+}
+
+html[lang="ar"] .review-placeholder span {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.8;
+}
+
+/* Arabic location */
+html[lang="ar"] .location-content h2 {
+    line-height: 1.5;
+}
+
+html[lang="ar"] .location-content p {
+    line-height: 2;
+}
+
+/* Arabic form */
+html[lang="ar"] .contact-form label {
+    font-family: "Cairo", sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+html[lang="ar"] .contact-form input,
+html[lang="ar"] .contact-form select,
+html[lang="ar"] .contact-form textarea {
+    font-family: "Cairo", sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+html[lang="ar"] .contact-form input::placeholder,
+html[lang="ar"] .contact-form textarea::placeholder {
+    font-family: "Cairo", sans-serif;
+}
+
+/* Arabic footer */
+html[lang="ar"] .footer-links a,
+html[lang="ar"] .footer-contact p,
+html[lang="ar"] .footer-contact span,
+html[lang="ar"] .footer-brand p {
+    font-family: "Cairo", sans-serif;
+    line-height: 2;
+}
+
+/* Arabic rating text */
+html[lang="ar"] .rating small,
+html[lang="ar"] .big-rating small {
+    font-family: "Cairo", sans-serif;
+    line-height: 1.8;
+}
+
+/* Better Arabic spacing on mobile */
+@media (max-width: 768px) {
+
+    html[lang="ar"] .hero h1 {
+        font-size: 2.8rem;
+        line-height: 1.4;
+    }
+
+    html[lang="ar"] .hero-text {
+        font-size: 1.05rem;
+        line-height: 2;
+    }
+
+    html[lang="ar"] p {
+        line-height: 2.1;
+    }
+
+    html[lang="ar"] .service-card p,
+    html[lang="ar"] .membership-card p {
+        line-height: 2.1;
+    }
+
+    html[lang="ar"] .btn,
+    html[lang="ar"] .submit-btn {
+        line-height: 1.8;
+    }
+}

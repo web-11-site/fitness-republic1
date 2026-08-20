@@ -1,0 +1,202 @@
+body {
+    background-color: rgb(34, 98, 218);
+    margin: 30px 100px;
+    margin-bottom: 0px;
+}
+header {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    justify-content: space-between;
+    
+}
+img  {
+    width: 75px;
+    cursor: pointer;
+}
+.nav {
+    font-family: Arial, Courier, monospace;
+    font-size: 9px;
+    color: aliceblue;
+    flex-direction: row;
+    display: flex;
+    gap: 60px;
+   white-space: nowrap;
+   cursor: pointer;
+}
+section h1 {
+    margin: 2px 0px;
+    font-size: 70px;
+    text-transform:uppercase;
+    font-family: Arial, Helvetica, sans-serif;
+    color: aliceblue;
+    font-weight: bold;
+     white-space: nowrap;
+
+ 
+}
+#shimata {
+    margin-top: 200px;
+   
+}
+section p {
+    font-size: 14px;
+    width: 620px;
+    font-family: arial, Courier, monospace;
+    color: rgb(254, 254, 254);
+    opacity: 80%;
+    margin-top: 10px;
+}
+
+#img1   {
+    width: 400px;
+    align-self: center;
+    margin-top: -340px;
+    white-space: nowrap;
+    margin-right: 25px;
+    
+}
+aside {
+display:flex; 
+justify-content: flex-end;
+
+
+}
+img {
+    width: 100px;
+    height: auto;
+    display: flex;
+}
+main {
+    display: flex;
+    justify-content: flex-end;
+    
+}
+#mainzarta {
+    margin-left: 70px;
+}
+footer {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    align-items: center;
+    
+}
+footer div {
+      display: flex;
+    justify-content: center;
+    gap: 25px;
+    align-items: center;
+    position:relative;
+    top: -40px;
+    
+   
+}
+footer img {
+    transition:  transform 0.3s ease-out;
+   
+    
+}
+footer img:hover {
+    
+    transform: scale(1.2);
+    
+    
+}
+#button h1 {
+    display: inline-flex;
+    justify-content: center;
+    font-size: 17px;
+    text-transform: uppercase;
+    border: 2px solid rgb(255, 255, 255);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-family: Arial, Helvetica, sans-serif, Helvetica, sans-serif;
+    background-color: aliceblue;
+    color: rgb(84, 82, 82);
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+#button h1:hover {
+    color: aliceblue;
+    background-color: rgb(34, 98, 218);
+    border:2px solid white;
+    
+    
+}
+.img4{
+    transition: transform 0.3s ease; 
+         animation: yoda 2.5s ease-out ;
+
+}
+.img4:hover {
+    
+    transform: scale(1.2);
+}
+.box {
+    margin-bottom: 0px;
+}
+footer {
+    position: relative;
+    bottom: 25px;
+}
+#img4 {
+   
+}
+
+/* @keyframes yoda { */
+    0% {
+        transform: translateX(500px);
+    }
+    100% {
+        transform: translateX(0px);
+    }
+
+}
+#socialmedia {
+    animation: him 3.5s ease-out ;
+}
+
+/* @keyframes him { */
+    0% {
+        transform: translatey(-500px);
+    }
+    100% {
+        transform: translatey(0px);
+    }
+}
+.him {
+    animation: ok 2s ease-out;
+}
+/* @keyframes ok { */
+    0% {
+        transform: translatey(200px);
+    }
+    100% {
+        transform: translatey(-px);
+    }
+}
+#socialmedia{
+    position: relative;
+    top: 210px;
+}
+.hero-row {
+    
+}
+/* tablet */
+@media (max-width: 950px) {
+   body {
+    margin: 15px 15px;
+   }
+   .nav {
+    flex-direction: row;
+    display: flex;
+    gap: 50px;
+    
+   }
+   #img3 {
+
+    
+}
+}
